@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Stock Market Analyzer</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"
+          integrity="sha384-dug+JxfBvklEQdJ4AYuBBAIScUz0bVN73xpy273gcAwHjb3qI0fXmuYNaNfdyYJG"
+          crossorigin="anonymous" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <h1>AI Stock Market Analyzer</h1>
+    <p>Technical signals, recent news, risk and an AI explanation for listed stocks worldwide.</p>
+  </header>
+
+  <main>
+    <section class="panel search-panel" aria-label="Search">
+      <form id="searchForm" class="search-row" autocomplete="off">
+        <label for="symbol" class="visually-hidden">Company name or symbol</label>
+        <input id="symbol" name="symbol" list="suggestions" maxlength="60"
+               placeholder="Any listed company or symbol, e.g. Barclays, AAPL, Reliance, SAP.DE" required />
+        <datalist id="suggestions"></datalist>
+        <button id="analyzeBtn" type="submit">Analyze</button>
+      </form>
+      <p id="status" class="status" role="status" aria-live="polite">Search for a stock to begin.</p>
+      <div id="didYouMean" class="did-you-mean" hidden></div>
+    </section>
+
+    <div id="results" hidden>
+      <section class="panel overview">
+        <div class="company">
+          <h2 id="companyName">-</h2>
+          <p class="meta">
+            <span id="companySymbol">-</span>
+            <span id="marketBadge" class="badge">-</span>
+          </p>
+          <p class="price-line">
+            <span id="price" class="price">-</span>
+            <span id="priceLabel" class="price-label">-</span>
+          </p>
+          <p id="sourceLine" class="source-line">-</p>
+        </div>
+
+        <div class="verdict" id="verdict">
+          <p class="verdict-label">Signal</p>
+          <p id="recommendation" class="recommendation">-</p>
+          <p id="agreementText" class="agreement">-</p>
+          <div class="score-scale" aria-hidden="true">
+            <div class="score-track"><div id="scoreMarker" class="score-marker"></div></div>
+            <div class="score-ends">
+              <span id="scoreMin">Sell -8</span>
+              <span>0</span>
+              <span id="scoreMax">+8 Buy</span>
+            </div>
+          </div>
+          <p id="scoreText" class="score-text">-</p>
+        </div>
+      </section>
+
+      <p id="provisionalNote" class="notice" hidden>
+        The market is open, so today's price is still changing. The signal uses the latest price and may change before the close.
+      </p>
+
+      <section class="panel">
+        <h3>Price and moving averages</h3>
+        <div class="chart-box"><canvas id="priceChart" aria-label="Price chart with SMA 20, SMA 50 and EMA 20"></canvas></div>
+        <p id="chartError" class="notice" hidden>The chart library could not load. Check your internet connection.</p>
+      </section>
+
+      <section id="aiPanel" class="panel ai-panel" hidden>
+        <h3>AI explanation</h3>
+        <p id="aiText"></p>
+      </section>
+
+      <section id="newsPanel" class="panel" hidden>
+        <h3>Recent news</h3>
+        <p id="newsSummary" class="news-summary"></p>
+        <ul id="newsList" class="news-list"></ul>
+        <p class="fine-print">Headlines are labelled by AI and can be misread. Open a story to check it. The backtest does not include news.</p>
+      </section>
+
+      <div class="grid-2">
+        <section class="panel">
+          <h3>Why this signal</h3>
+          <ul id="signalList" class="signal-list"></ul>
+        </section>
+
+        <section class="panel">
+          <h3>Indicators</h3>
+          <table class="data-table" id="indicatorTable"><tbody></tbody></table>
+        </section>
+      </div>
+
+      <div class="grid-2">
+        <section class="panel">
+          <h3>Risk</h3>
+          <table class="data-table" id="riskTable"><tbody></tbody></table>
+          <p id="riskNote" class="fine-print"></p>
+        </section>
+
+        <section class="panel">
+          <h3>Backtest</h3>
+          <table class="data-table" id="backtestTable"><tbody></tbody></table>
+          <p id="backtestNote" class="fine-print"></p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    For education only, not financial advice. Prices may be delayed. News labels are AI-generated and may be wrong. Exchange holidays are not reflected in market status.
+  </footer>
+</body>
+</html>
